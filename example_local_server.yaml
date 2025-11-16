@@ -1,0 +1,47 @@
+# Local LLM Server Configuration Example
+#
+# This configuration demonstrates how to test local LLM servers that implement
+# the OpenAI-compatible API (e.g., vLLM, text-generation-inference, LocalAI).
+#
+# Prerequisites:
+#   1. Start your local LLM server
+#   2. Ensure it's running on the specified port
+#   3. Verify it implements the OpenAI chat completions API
+#
+# Usage:
+#   llm-load-tester --config example_local_server.yaml
+
+endpoint:
+  # Local server endpoint
+  # Common ports: 8000 (vLLM), 8080 (text-generation-inference)
+  url: "http://localhost:8000/v1/chat/completions"
+  
+  # Many local servers don't require authentication
+  # Use a dummy key if the server expects one
+  api_key: "dummy-key"
+  
+  # Model name (should match your loaded model)
+  # Examples: "meta-llama/Llama-2-7b-chat-hf", "mistralai/Mistral-7B-Instruct-v0.2"
+  model: "local-model"
+
+test_parameters:
+  # Adjust context sizes based on your model's capabilities
+  # Many open-source models have smaller context windows
+  context_sizes: [2000, 8000, 16000]
+  
+  # Test both reasoning modes
+  reasoning_modes: [true, false]
+  
+  # Start with lower concurrency for local testing
+  concurrency: 20
+  
+  # Moderate number of requests
+  requests_per_config: 50
+  
+  # Adjust timeout based on your hardware
+  timeout: 180
+
+output:
+  console: true
+  json_file: "local_server_results.json"
+  csv_file: "local_server_results.csv"

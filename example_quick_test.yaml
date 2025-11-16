@@ -1,0 +1,36 @@
+# Quick Test Configuration
+# 
+# This configuration runs a fast test with minimal settings for quick validation.
+# Useful for:
+#   - Testing endpoint connectivity
+#   - Validating configuration
+#   - Quick performance checks
+#
+# Usage:
+#   llm-load-tester --config example_quick_test.yaml
+
+endpoint:
+  url: "https://api.openai.com/v1/chat/completions"
+  api_key: "${OPENAI_API_KEY}"
+  model: "gpt-4"
+
+test_parameters:
+  # Test only small context
+  context_sizes: [5000]
+  
+  # Test without reasoning for faster execution
+  reasoning_modes: [false]
+  
+  # Low concurrency for quick test
+  concurrency: 10
+  
+  # Small number of requests
+  requests_per_config: 20
+  
+  # Shorter timeout
+  timeout: 120
+
+output:
+  console: true
+  json_file: "quick_test_results.json"
+  csv_file: "quick_test_results.csv"

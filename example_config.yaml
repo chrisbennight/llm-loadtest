@@ -1,0 +1,167 @@
+# Example Configuration File for LLM Load Testing Tool
+# 
+# This file demonstrates all available configuration options for the LLM Load Tester.
+# You can use this as a template for your own tests.
+#
+# Usage:
+#   llm-load-tester --config example_config.yaml
+
+# =============================================================================
+# ENDPOINT CONFIGURATION
+# =============================================================================
+# Configure the LLM endpoint you want to test
+
+endpoint:
+  # The URL of your OpenAI-compatible endpoint
+  # Examples:
+  #   - OpenAI: https://api.openai.com/v1/chat/completions
+  #   - Azure OpenAI: https://YOUR_RESOURCE.openai.azure.com/openai/deployments/YOUR_DEPLOYMENT/chat/completions?api-version=2024-02-15-preview
+  #   - Local server: http://localhost:8000/v1/chat/completions
+  url: "https://api.openai.com/v1/chat/completions"
+  
+  # API key for authentication
+  # Use ${VARIABLE_NAME} syntax to substitute environment variables
+  # This is recommended for security - don't commit API keys to version control!
+  api_key: "${OPENAI_API_KEY}"
+  
+  # Model name to use for testing
+  # Common options: gpt-4, gpt-4-turbo, gpt-3.5-turbo, etc.
+  model: "gpt-4"
+
+# =============================================================================
+# TEST PARAMETERS
+# =============================================================================
+# Configure what tests to run and how to run them
+
+test_parameters:
+  # Context window sizes to test (in tokens)
+  # The tool will generate prompts matching these token counts
+  # Default: [5000, 50000, 200000] for small, medium, and full context testing
+  # 
+  # Examples:
+  #   - Quick test: [5000, 10000]
+  #   - Comprehensive: [1000, 5000, 10000, 50000, 100000, 200000]
+  #   - Large context focus: [100000, 150000, 200000]
+  context_sizes: [5000, 50000, 200000]
+  
+  # Reasoning modes to test
+  # true = reasoning enabled, false = reasoning disabled
+  # The tool will test all combinations of context sizes and reasoning modes
+  # Default: [true, false] to compare both modes
+  # 
+  # Examples:
+  #   - Only test with reasoning: [true]
+  #   - Only test without reasoning: [false]
+  #   - Compare both: [true, false]
+  reasoning_modes: [true, false]
+  
+  # Number of concurrent requests to maintain
+  # Higher values increase load but may hit rate limits or client bottlenecks
+  # Default: 50
+  # 
+  # Recommendations:
+  #   - Start with 10-20 for initial testing
+  #   - Increase to 50-100 for production load testing
+  #   - Monitor client CPU usage (should stay below 80%)
+  concurrency: 50
+  
+  # TEST DURATION OPTIONS
+  # You can specify either requests_per_config, duration_seconds, or both
+  # If both are specified, the test stops when either limit is reached
+  
+  # Total number of requests to send per configuration
+  # Each configuration is a unique combination of context size + reasoning mode
+  # Default: 100
+  # 
+  # Examples:
+  #   - Quick test: 10-20 requests
+  #   - Standard test: 100-200 requests
+  #   - Comprehensive test: 500-1000 requests
+  requests_per_config: 100
+  
+  # Alternative: Run for a fixed duration (in seconds)
+  # Uncomment to use duration-based testing instead of request count
+  # The tool will keep sending requests until the duration elapses
+  # 
+  # Examples:
+  #   - 5 minutes: 300
+  #   - 15 minutes: 900
+  #   - 1 hour: 3600
+  # duration_seconds: 300
+  
+  # Request timeout in seconds
+  # How long to wait for a single request before marking it as failed
+  # Default: 300 (5 minutes)
+  # 
+  # Recommendations:
+  #   - Small contexts: 60-120 seconds
+  #   - Large contexts: 300-600 seconds
+  timeout: 300
+
+# =============================================================================
+# OUTPUT CONFIGURATION
+# =============================================================================
+# Configure how results are displayed and exported
+
+output:
+  # Display results in console (rich formatted tables)
+  # Set to false if you only want file exports
+  console: true
+  
+  # Export results to JSON file
+  # JSON format includes complete results with all metrics
+  # Useful for programmatic analysis or archiving
+  json_file: "results.json"
+  
+  # Export results to CSV file
+  # CSV format is flat and suitable for spreadsheet analysis
+  # Each row represents one test configuration
+  csv_file: "results.csv"
+
+# =============================================================================
+# EXAMPLE CONFIGURATIONS FOR DIFFERENT SCENARIOS
+# =============================================================================
+
+# Quick Test (uncomment to use)
+# ----------------------------
+# Fast test with minimal configurations for quick validation
+#
+# test_parameters:
+#   context_sizes: [5000]
+#   reasoning_modes: [false]
+#   concurrency: 10
+#   requests_per_config: 20
+#   timeout: 120
+
+# Comprehensive Test (uncomment to use)
+# -------------------------------------
+# Thorough test across many context sizes
+#
+# test_parameters:
+#   context_sizes: [1000, 5000, 10000, 50000, 100000, 200000]
+#   reasoning_modes: [true, false]
+#   concurrency: 100
+#   requests_per_config: 500
+#   timeout: 600
+
+# Duration-Based Test (uncomment to use)
+# --------------------------------------
+# Run for a fixed time period instead of request count
+#
+# test_parameters:
+#   context_sizes: [5000, 50000, 200000]
+#   reasoning_modes: [true, false]
+#   concurrency: 50
+#   duration_seconds: 1800  # 30 minutes
+#   timeout: 300
+
+# Large Context Focus (uncomment to use)
+# --------------------------------------
+# Focus on testing large context windows
+#
+# test_parameters:
+#   context_sizes: [100000, 150000, 200000]
+#   reasoning_modes: [true, false]
+#   concurrency: 20  # Lower concurrency for large contexts
+#   requests_per_config: 50
+#   timeout: 600  # Longer timeout for large contexts

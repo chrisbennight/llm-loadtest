@@ -1,0 +1,35 @@
+# Azure OpenAI Configuration Example
+#
+# This configuration demonstrates how to test Azure OpenAI endpoints.
+# 
+# Prerequisites:
+#   1. Set environment variables:
+#      - AZURE_OPENAI_KEY: Your Azure OpenAI API key
+#      - AZURE_OPENAI_ENDPOINT: Your Azure OpenAI resource endpoint
+#      - AZURE_OPENAI_DEPLOYMENT: Your deployment name
+#
+# Usage:
+#   llm-load-tester --config example_azure_openai.yaml
+
+endpoint:
+  # Azure OpenAI endpoint format
+  # Replace YOUR_RESOURCE, YOUR_DEPLOYMENT, and API_VERSION as needed
+  url: "${AZURE_OPENAI_ENDPOINT}/openai/deployments/${AZURE_OPENAI_DEPLOYMENT}/chat/completions?api-version=2024-02-15-preview"
+  
+  # Azure OpenAI uses api-key header
+  api_key: "${AZURE_OPENAI_KEY}"
+  
+  # Model name (typically matches your deployment name)
+  model: "${AZURE_OPENAI_DEPLOYMENT}"
+
+test_parameters:
+  context_sizes: [5000, 50000, 200000]
+  reasoning_modes: [true, false]
+  concurrency: 50
+  requests_per_config: 100
+  timeout: 300
+
+output:
+  console: true
+  json_file: "azure_results.json"
+  csv_file: "azure_results.csv"
