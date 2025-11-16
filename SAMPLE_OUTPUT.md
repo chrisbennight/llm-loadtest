@@ -31,17 +31,17 @@ Configuration:
 ```
 LLM Load Test Results
 
-┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━━━┳━━━━━━━━━━━━┓
-┃ Configuration              ┃ Context Size ┃ Reasoning ┃ Success Rate ┃ Throughput     ┃ TTFT P95   ┃ TTFT P99   ┃ TTFT P99.9  ┃ TTFT RSD  ┃ Total P95  ┃ Total P99  ┃ Total P99.9 ┃ Total RSD  ┃
-┃                            ┃              ┃           ┃              ┃ (tokens/s)     ┃ (ms)       ┃ (ms)       ┃ (ms)        ┃ (%)       ┃ (ms)       ┃ (ms)       ┃ (ms)        ┃ (%)        ┃
-┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━━━━╇━━━━━━━━━━━━┩
-│ 5000tokens-reasoning-on    │        5,000 │     ✓     │       98.0%  │        245.32  │     125.45 │     156.78 │      189.23 │     23.84 │    2345.67 │    2678.90 │     3012.34 │      18.42 │
-│ 5000tokens-reasoning-off   │        5,000 │     ✗     │       99.0%  │        312.45  │      98.23 │     124.56 │      145.89 │     19.67 │    1876.54 │    2123.45 │     2456.78 │      15.23 │
-│ 50000tokens-reasoning-on   │       50,000 │     ✓     │       97.0%  │        198.76  │     234.56 │     289.12 │      345.67 │     28.45 │    4567.89 │    5234.56 │     6012.34 │      22.34 │
-│ 50000tokens-reasoning-off  │       50,000 │     ✗     │       98.0%  │        256.89  │     187.34 │     234.56 │      278.90 │     24.12 │    3678.90 │    4234.56 │     4890.12 │      19.45 │
-│ 200000tokens-reasoning-on  │      200,000 │     ✓     │       95.0%  │        145.23  │     456.78 │     567.89 │      678.90 │     32.56 │    8901.23 │   10234.56 │    11567.89 │      26.78 │
-│ 200000tokens-reasoning-off │      200,000 │     ✗     │       96.0%  │        189.34  │     345.67 │     456.78 │      567.89 │     29.34 │    7123.45 │    8234.56 │     9345.67 │      23.45 │
-└────────────────────────────┴──────────────┴───────────┴──────────────┴────────────────┴────────────┴────────────┴─────────────┴───────────┴────────────┴────────────┴─────────────┴────────────┘
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━━━┳━━━━━━━━━━━━┓
+┃ Configuration              ┃ Context Size ┃ Reasoning ┃ Success Rate ┃ Input Throughput ┃ Output Throughput ┃ TTFT P95   ┃ TTFT P99   ┃ TTFT P99.9  ┃ TTFT RSD  ┃ Total P95  ┃ Total P99  ┃ Total P99.9 ┃ Total RSD  ┃
+┃                            ┃              ┃           ┃              ┃       (tokens/s) ┃        (tokens/s) ┃ (ms)       ┃ (ms)       ┃ (ms)        ┃ (%)       ┃ (ms)       ┃ (ms)       ┃ (ms)        ┃ (%)        ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━━━━╇━━━━━━━━━━━━┩
+│ 5000tokens-reasoning-on    │        5,000 │     ✓     │       98.0%  │          2450.00 │            245.32 │     125.45 │     156.78 │      189.23 │     23.84 │    2345.67 │    2678.90 │     3012.34 │      18.42 │
+│ 5000tokens-reasoning-off   │        5,000 │     ✗     │       99.0%  │          3124.50 │            312.45 │      98.23 │     124.56 │      145.89 │     19.67 │    1876.54 │    2123.45 │     2456.78 │      15.23 │
+│ 50000tokens-reasoning-on   │       50,000 │     ✓     │       97.0%  │          9938.00 │            198.76 │     234.56 │     289.12 │      345.67 │     28.45 │    4567.89 │    5234.56 │     6012.34 │      22.34 │
+│ 50000tokens-reasoning-off  │       50,000 │     ✗     │       98.0%  │         12844.50 │            256.89 │     187.34 │     234.56 │      278.90 │     24.12 │    3678.90 │    4234.56 │     4890.12 │      19.45 │
+│ 200000tokens-reasoning-on  │      200,000 │     ✓     │       95.0%  │         29046.00 │            145.23 │     456.78 │     567.89 │      678.90 │     32.56 │    8901.23 │   10234.56 │    11567.89 │      26.78 │
+│ 200000tokens-reasoning-off │      200,000 │     ✗     │       96.0%  │         37868.00 │            189.34 │     345.67 │     456.78 │      567.89 │     29.34 │    7123.45 │    8234.56 │     9345.67 │      23.45 │
+└────────────────────────────┴──────────────┴───────────┴──────────────┴──────────────────┴───────────────────┴────────────┴────────────┴─────────────┴───────────┴────────────┴────────────┴─────────────┴────────────┘
 
 Summary Statistics:
 
@@ -114,7 +114,8 @@ Client Performance Monitoring
       "total_requests": 100,
       "successful_requests": 98,
       "success_rate": 98.0,
-      "throughput_tokens_per_sec": 245.32,
+      "input_throughput_tokens_per_sec": 2450.00,
+      "output_throughput_tokens_per_sec": 245.32,
       "total_duration_sec": 45.67,
       "ttft_metrics": {
         "p95": 125.45,
@@ -140,7 +141,8 @@ Client Performance Monitoring
       "total_requests": 100,
       "successful_requests": 99,
       "success_rate": 99.0,
-      "throughput_tokens_per_sec": 312.45,
+      "input_throughput_tokens_per_sec": 3124.50,
+      "output_throughput_tokens_per_sec": 312.45,
       "total_duration_sec": 42.34,
       "ttft_metrics": {
         "p95": 98.23,
@@ -166,7 +168,8 @@ Client Performance Monitoring
       "total_requests": 100,
       "successful_requests": 97,
       "success_rate": 97.0,
-      "throughput_tokens_per_sec": 198.76,
+      "input_throughput_tokens_per_sec": 9938.00,
+      "output_throughput_tokens_per_sec": 198.76,
       "total_duration_sec": 52.89,
       "ttft_metrics": {
         "p95": 234.56,
@@ -192,7 +195,8 @@ Client Performance Monitoring
       "total_requests": 100,
       "successful_requests": 98,
       "success_rate": 98.0,
-      "throughput_tokens_per_sec": 256.89,
+      "input_throughput_tokens_per_sec": 12844.50,
+      "output_throughput_tokens_per_sec": 256.89,
       "total_duration_sec": 48.23,
       "ttft_metrics": {
         "p95": 187.34,
@@ -218,7 +222,8 @@ Client Performance Monitoring
       "total_requests": 100,
       "successful_requests": 95,
       "success_rate": 95.0,
-      "throughput_tokens_per_sec": 145.23,
+      "input_throughput_tokens_per_sec": 29046.00,
+      "output_throughput_tokens_per_sec": 145.23,
       "total_duration_sec": 67.45,
       "ttft_metrics": {
         "p95": 456.78,
@@ -244,7 +249,8 @@ Client Performance Monitoring
       "total_requests": 100,
       "successful_requests": 96,
       "success_rate": 96.0,
-      "throughput_tokens_per_sec": 189.34,
+      "input_throughput_tokens_per_sec": 37868.00,
+      "output_throughput_tokens_per_sec": 189.34,
       "total_duration_sec": 61.23,
       "ttft_metrics": {
         "p95": 345.67,
@@ -284,7 +290,8 @@ print(f"Configuration: {config['config_name']}")
 print(f"Context Size: {config['context_size']:,} tokens")
 print(f"Reasoning: {'Enabled' if config['reasoning_enabled'] else 'Disabled'}")
 print(f"Success Rate: {config['success_rate']:.1f}%")
-print(f"Throughput: {config['throughput_tokens_per_sec']:.2f} tokens/s")
+print(f"Input Throughput: {config['input_throughput_tokens_per_sec']:.2f} tokens/s")
+print(f"Output Throughput: {config['output_throughput_tokens_per_sec']:.2f} tokens/s")
 print(f"\nTTFT Metrics:")
 print(f"  P95: {config['ttft_metrics']['p95']:.2f}ms")
 print(f"  P99: {config['ttft_metrics']['p99']:.2f}ms")
@@ -294,7 +301,9 @@ print(f"  RSD: {config['ttft_metrics']['relative_std_dev']:.2f}%")
 # Compare configurations
 configs = results['configurations']
 for name, data in configs.items():
-    print(f"{name}: {data['throughput_tokens_per_sec']:.2f} tokens/s")
+    print(f"{name}:")
+    print(f"  Input: {data['input_throughput_tokens_per_sec']:.2f} tokens/s")
+    print(f"  Output: {data['output_throughput_tokens_per_sec']:.2f} tokens/s")
 ```
 
 ## CSV Output
@@ -302,13 +311,13 @@ for name, data in configs.items():
 ### File Structure
 
 ```csv
-config_name,context_size,reasoning_enabled,total_requests,successful_requests,success_rate,throughput_tokens_per_sec,total_duration_sec,ttft_p95,ttft_p99,ttft_p999,ttft_mean,ttft_std_dev,ttft_rsd,total_time_p95,total_time_p99,total_time_p999,total_time_mean,total_time_std_dev,total_time_rsd
-5000tokens-reasoning-on,5000,True,100,98,98.0,245.32,45.67,125.45,156.78,189.23,98.34,23.45,23.84,2345.67,2678.9,3012.34,1876.54,345.67,18.42
-5000tokens-reasoning-off,5000,False,100,99,99.0,312.45,42.34,98.23,124.56,145.89,78.23,15.39,19.67,1876.54,2123.45,2456.78,1523.45,232.11,15.23
-50000tokens-reasoning-on,50000,True,100,97,97.0,198.76,52.89,234.56,289.12,345.67,189.45,53.87,28.45,4567.89,5234.56,6012.34,3678.9,822.34,22.34
-50000tokens-reasoning-off,50000,False,100,98,98.0,256.89,48.23,187.34,234.56,278.9,145.67,35.12,24.12,3678.9,4234.56,4890.12,2987.65,581.23,19.45
-200000tokens-reasoning-on,200000,True,100,95,95.0,145.23,67.45,456.78,567.89,678.9,367.89,119.78,32.56,8901.23,10234.56,11567.89,7234.56,1937.89,26.78
-200000tokens-reasoning-off,200000,False,100,96,96.0,189.34,61.23,345.67,456.78,567.89,278.9,81.89,29.34,7123.45,8234.56,9345.67,5876.54,1378.23,23.45
+config_name,context_size,reasoning_enabled,total_requests,successful_requests,success_rate,input_throughput_tokens_per_sec,output_throughput_tokens_per_sec,total_duration_sec,ttft_p95,ttft_p99,ttft_p999,ttft_mean,ttft_std_dev,ttft_rsd,total_time_p95,total_time_p99,total_time_p999,total_time_mean,total_time_std_dev,total_time_rsd
+5000tokens-reasoning-on,5000,True,100,98,98.0,2450.00,245.32,45.67,125.45,156.78,189.23,98.34,23.45,23.84,2345.67,2678.9,3012.34,1876.54,345.67,18.42
+5000tokens-reasoning-off,5000,False,100,99,99.0,3124.50,312.45,42.34,98.23,124.56,145.89,78.23,15.39,19.67,1876.54,2123.45,2456.78,1523.45,232.11,15.23
+50000tokens-reasoning-on,50000,True,100,97,97.0,9938.00,198.76,52.89,234.56,289.12,345.67,189.45,53.87,28.45,4567.89,5234.56,6012.34,3678.9,822.34,22.34
+50000tokens-reasoning-off,50000,False,100,98,98.0,12844.50,256.89,48.23,187.34,234.56,278.9,145.67,35.12,24.12,3678.9,4234.56,4890.12,2987.65,581.23,19.45
+200000tokens-reasoning-on,200000,True,100,95,95.0,29046.00,145.23,67.45,456.78,567.89,678.9,367.89,119.78,32.56,8901.23,10234.56,11567.89,7234.56,1937.89,26.78
+200000tokens-reasoning-off,200000,False,100,96,96.0,37868.00,189.34,61.23,345.67,456.78,567.89,278.9,81.89,29.34,7123.45,8234.56,9345.67,5876.54,1378.23,23.45
 ```
 
 ### Column Descriptions
@@ -321,7 +330,8 @@ config_name,context_size,reasoning_enabled,total_requests,successful_requests,su
 | total_requests | Total requests attempted | count |
 | successful_requests | Requests that completed successfully | count |
 | success_rate | Percentage of successful requests | % |
-| throughput_tokens_per_sec | Total tokens processed per second | tokens/s |
+| input_throughput_tokens_per_sec | Input tokens processed per second | tokens/s |
+| output_throughput_tokens_per_sec | Output tokens generated per second | tokens/s |
 | total_duration_sec | Total test duration | seconds |
 | ttft_p95 | 95th percentile time to first token | ms |
 | ttft_p99 | 99th percentile time to first token | ms |
@@ -362,35 +372,36 @@ print(df.describe())
 
 # Compare reasoning modes
 reasoning_comparison = df.groupby('reasoning_enabled').agg({
-    'throughput_tokens_per_sec': 'mean',
+    'input_throughput_tokens_per_sec': 'mean',
+    'output_throughput_tokens_per_sec': 'mean',
     'ttft_mean': 'mean',
     'success_rate': 'mean'
 })
 print("\nReasoning Mode Comparison:")
 print(reasoning_comparison)
 
-# Plot throughput by context size
+# Plot output throughput by context size
 plt.figure(figsize=(10, 6))
 for reasoning in [True, False]:
     data = df[df['reasoning_enabled'] == reasoning]
     label = 'Reasoning On' if reasoning else 'Reasoning Off'
-    plt.plot(data['context_size'], data['throughput_tokens_per_sec'], 
+    plt.plot(data['context_size'], data['output_throughput_tokens_per_sec'], 
              marker='o', label=label)
 
 plt.xlabel('Context Size (tokens)')
-plt.ylabel('Throughput (tokens/s)')
-plt.title('Throughput vs Context Size')
+plt.ylabel('Output Throughput (tokens/s)')
+plt.title('Output Throughput vs Context Size')
 plt.legend()
 plt.grid(True)
 plt.xscale('log')
 plt.savefig('throughput_analysis.png')
 
 # Calculate performance impact of reasoning
-df['reasoning_impact'] = df.groupby('context_size')['throughput_tokens_per_sec'].transform(
+df['reasoning_impact'] = df.groupby('context_size')['output_throughput_tokens_per_sec'].transform(
     lambda x: (x.max() - x.min()) / x.max() * 100
 )
 print("\nReasoning Performance Impact by Context Size:")
-print(df[['context_size', 'reasoning_enabled', 'throughput_tokens_per_sec', 'reasoning_impact']])
+print(df[['context_size', 'reasoning_enabled', 'input_throughput_tokens_per_sec', 'output_throughput_tokens_per_sec', 'reasoning_impact']])
 ```
 
 ## Error Output Examples
