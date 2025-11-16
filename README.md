@@ -8,7 +8,7 @@ A Python-based load testing tool for measuring performance metrics of OpenAI-com
 - **Reasoning Mode Testing**: Compare performance with reasoning enabled vs disabled
 - **High Concurrency**: Asynchronous I/O supports 100+ concurrent requests
 - **Comprehensive Metrics**: 
-  - Throughput (tokens/second)
+  - Separate Input and Output Throughput (tokens/second)
   - Time to First Token (TTFT) with percentiles (P95, P99, P99.9)
   - Total request time with percentiles
   - Relative Standard Deviation (RSD) for variability analysis
@@ -176,7 +176,8 @@ The tool displays results in a rich table format with the following metrics:
 - **Context Size**: Number of tokens in input prompt
 - **Reasoning**: Whether reasoning mode was enabled (✓/✗)
 - **Success Rate**: Percentage of successful requests
-- **Throughput**: Total tokens processed per second
+- **Input Throughput**: Input tokens processed per second
+- **Output Throughput**: Output tokens generated per second
 - **TTFT P95/P99/P99.9**: Time to First Token percentiles in milliseconds
 - **TTFT RSD**: Relative Standard Deviation for TTFT (variability measure)
 - **Total P95/P99/P99.9**: Total request time percentiles in milliseconds
@@ -187,17 +188,17 @@ The tool displays results in a rich table format with the following metrics:
 ```
 LLM Load Test Results
 
-┏━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━┓
-┃ Configuration             ┃ Context Size┃ Reasoning┃ Success Rate┃ Throughput    ┃
-┃                           ┃             ┃          ┃             ┃ (tokens/s)    ┃
-┡━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━┩
-│ 5000tokens-reasoning-on   │       5,000 │    ✓     │      98.0%  │       245.32  │
-│ 5000tokens-reasoning-off  │       5,000 │    ✗     │      99.0%  │       312.45  │
-│ 50000tokens-reasoning-on  │      50,000 │    ✓     │      97.0%  │       198.76  │
-│ 50000tokens-reasoning-off │      50,000 │    ✗     │      98.0%  │       256.89  │
-│ 200000tokens-reasoning-on │     200,000 │    ✓     │      95.0%  │       145.23  │
-│ 200000tokens-reasoning-off│     200,000 │    ✗     │      96.0%  │       189.34  │
-└───────────────────────────┴─────────────┴──────────┴─────────────┴───────────────┘
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━┓
+┃ Configuration             ┃ Context Size┃ Reasoning┃ Success Rate┃ Input Throughput ┃ Output Throughput ┃
+┃                           ┃             ┃          ┃             ┃       (tokens/s) ┃        (tokens/s) ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━┩
+│ 5000tokens-reasoning-on   │       5,000 │    ✓     │      98.0%  │          2450.00 │            245.32 │
+│ 5000tokens-reasoning-off  │       5,000 │    ✗     │      99.0%  │          3124.50 │            312.45 │
+│ 50000tokens-reasoning-on  │      50,000 │    ✓     │      97.0%  │          9938.00 │            198.76 │
+│ 50000tokens-reasoning-off │      50,000 │    ✗     │      98.0%  │         12844.50 │            256.89 │
+│ 200000tokens-reasoning-on │     200,000 │    ✓     │      95.0%  │         29046.00 │            145.23 │
+│ 200000tokens-reasoning-off│     200,000 │    ✗     │      96.0%  │         37868.00 │            189.34 │
+└───────────────────────────┴─────────────┴──────────┴─────────────┴──────────────────┴───────────────────┘
 ```
 
 ### JSON Output Format
@@ -212,7 +213,8 @@ LLM Load Test Results
       "total_requests": 100,
       "successful_requests": 98,
       "success_rate": 98.0,
-      "throughput_tokens_per_sec": 245.32,
+      "input_throughput_tokens_per_sec": 2450.00,
+      "output_throughput_tokens_per_sec": 245.32,
       "total_duration_sec": 45.67,
       "ttft_metrics": {
         "p95": 125.45,
@@ -240,17 +242,32 @@ LLM Load Test Results
 The CSV file contains one row per configuration with all metrics in a flat structure:
 
 ```csv
-config_name,context_size,reasoning_enabled,total_requests,successful_requests,success_rate,throughput_tokens_per_sec,total_duration_sec,ttft_p95,ttft_p99,ttft_p999,ttft_mean,ttft_std_dev,ttft_rsd,total_time_p95,total_time_p99,total_time_p999,total_time_mean,total_time_std_dev,total_time_rsd
-5000tokens-reasoning-on,5000,True,100,98,98.0,245.32,45.67,125.45,156.78,189.23,98.34,23.45,23.84,2345.67,2678.90,3012.34,1876.54,345.67,18.42
+config_name,context_size,reasoning_enabled,total_requests,successful_requests,success_rate,input_throughput_tokens_per_sec,output_throughput_tokens_per_sec,total_duration_sec,ttft_p95,ttft_p99,ttft_p999,ttft_mean,ttft_std_dev,ttft_rsd,total_time_p95,total_time_p99,total_time_p999,total_time_mean,total_time_std_dev,total_time_rsd
+5000tokens-reasoning-on,5000,True,100,98,98.0,2450.00,245.32,45.67,125.45,156.78,189.23,98.34,23.45,23.84,2345.67,2678.90,3012.34,1876.54,345.67,18.42
 ```
 
 ## Interpreting Metrics
 
 ### Throughput (tokens/second)
 
+The tool tracks throughput separately for input and output tokens:
+
+**Input Throughput**
+- Measures how fast the endpoint processes input tokens
 - Higher is better
-- Measures total tokens processed per second across all concurrent requests
-- Useful for understanding overall capacity
+- Typically much higher than output throughput
+- Useful for understanding prompt processing capacity
+
+**Output Throughput**
+- Measures how fast the endpoint generates output tokens
+- Higher is better
+- Usually the bottleneck in LLM inference
+- Critical for understanding generation speed
+
+**Throughput Ratio**
+- The ratio between input and output throughput reveals processing characteristics
+- Example: If input throughput is 2450 tokens/s and output is 245 tokens/s, the ratio is 10x
+- This indicates the endpoint processes input 10x faster than it generates output
 
 ### Time to First Token (TTFT)
 
